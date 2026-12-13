@@ -1,39 +1,3 @@
-DataWithBaraa
-sql-data-warehouse-project
-Repository navigation
-Code
-Issues
-1
- (1)
-Pull requests
-4
- (4)
-Agents
-Discussions
-Actions
-Projects
-Security and quality
-Insights
-sql-data-warehouse-project/03_scripts/silver
-/proc_load_silver.sql
-Go to file
-t
-T
-DataWithBaraaclaude
-DataWithBaraa
-and
-claude
-Numbered main folders: 01_datasets, 02_docs, 03_scripts, 04_tests; th…
-6822a5d
- · 
-2 months ago
-sql-data-warehouse-project/03_scripts/silver
-/proc_load_silver.sql
-
-Code
-
-Blame
-253 lines (240 loc) · 10.1 KB
 /*
 ===============================================================================
 Stored Procedure: Load Silver Layer (Bronze -> Silver)
