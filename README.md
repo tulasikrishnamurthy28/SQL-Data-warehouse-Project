@@ -4,6 +4,8 @@ The materials of the data warehouse project: the source files, every script from
 
 You take raw files from two systems, a CRM and an ERP, and build one data warehouse in SQL Server. At the end, the data is clean and ready for analysis.
 
+```text
+
 sql-data-warehouse-project/
 ├── 00_setup/               the setup guide, and the one-click Docker start for Mac
 ├── 01_datasets/            the six source files the project loads
