@@ -3,18 +3,18 @@
 ```text
 
 sql-data-warehouse-project/
-├── 01_datasets/            the six source files the project loads
+├── datasets/            the six source files the project loads
 │   ├── source_crm/         three files from the CRM system
 │   └── source_erp/         three files from the ERP system
-├── 02_docs/                the requirements, the diagrams and the notes
-├── 03_scripts/             the project scripts, in the order of the videos
+├── docs/                the requirements, the diagrams and the notes
+├── scripts/             the project scripts, in the order of execution
 │   ├── init_database.sql   creates the database: run it first
 │   ├── bronze/             loads the raw files
 │   ├── silver/             cleans and prepares the data
 │   └── gold/               builds the tables for analysis
-└── 04_tests/               checks the quality of the silver and gold data
+└── tests/               checks the quality of the silver and gold data
+└── README.md            project overview and documentation
 ```
-</details>
 
 ---
 ## 🏗️ Data Architecture
@@ -22,29 +22,28 @@ sql-data-warehouse-project/
 The data architecture for this project follows Medallion Architecture **Bronze**, **Silver**, and **Gold** layers:
 <img width="782" height="671" alt="Dataarchitecture" src="https://github.com/user-attachments/assets/50d31c05-0e91-4ca0-83cc-8a36b4f7ed21" />
 
-1. **Bronze Layer**: Stores raw data as-is from the source systems. Data is ingested from CSV Files into SQL Server Database.
-2. **Silver Layer**: This layer includes data cleansing, standardization, and normalization processes to prepare data for analysis.
-3. **Gold Layer**: Houses business-ready data modeled into a star schema required for reporting and analytics.
+1. **Bronze Layer**: Stores raw data as-is from the source systems. Data is ingested from CSV Files into SQL Server Database using `BULK INSERT`.
+2. **Silver Layer**: Includes data cleansing, standardization, and normalization processes via T-SQL stored procedures to prepare data for analysis.
+3. **Gold Layer**: Houses business-ready data modeled into a star schema (fact and dimension views) required for reporting and analysis.
 
 ---
 ## 📖 Project Overview
 
-In this project, you:
+In this project, I built an end-to-end SQL Server data warehouse from scratch:
 
-1. **Design the architecture:** a modern data warehouse with three layers, bronze, silver and gold.
-2. **Build the ETL pipelines:** load the source files and move the data through the layers.
-3. **Model the data:** facts and dimensions, ready for reports.
-4. **Analyze it:** answer business questions with SQL.
+1. **Designed the architecture:** Built a modern data warehouse with three layers, bronze, silver and gold.
+2. **Built SQL-based ETL pipelines:** Extracted raw CRM/ERP  CSV files via `BULK INSERT` and transformed them across layers using T-SQL stored procedures.
+3. **Modeled the data:** Created analytical facts and dimensions views(Star Schema), ready for reporting.
+4. **Validated data quality:** Implemented SQL test Scripts to verify accuracy and consistency across Silver and Gold layers.
 
 ---
 
-## 🛠️ Important Links & Tools
+## 🛠️ Tools & References
 
-- **SQL Server and SSMS:** the setup guide in `00_setup` has the links and every step.
-- **[Git](https://github.com/):** a GitHub account, to save and share project.
-- **[draw.io](https://www.drawio.com/):** to draw the architecture and the data model.
-- **[Notion template](https://www.notion.com/templates/sql-data-warehouse-project):** the project plan, ready to copy.
-- **[Notion project steps](https://thankful-pangolin-2ca.notion.site/SQL-Data-Warehouse-Project-16ed041640ef80489667cfe2f380b269?pvs=4):** every phase and task of the project.
+- **SQL Server and SSMS:** Local Microsoft SQL Server database engine and SQL Server Management Studio for T-SQL development.
+- **[Git & GitHub](https://github.com/):** Version control and Repository hosting.
+- **[Draw.io](https://www.drawio.com/):** Used to design the data architecture, data flow, and Star Schema diagrams.
+- **[Notion project template](https://notion.com):** Project planning and task tracking reference.
 
 ---
 
@@ -67,7 +66,7 @@ Develop a modern data warehouse using SQL Server to consolidate sales data, enab
 ### BI: Analytics & Reporting (Data Analysis)
 
 #### Objective
-Develop SQL-based analytics to deliver detailed insights into:
+Deliver SQL-based analytics on the Gold layer to generate detailed insights into:
 - **Customer Behavior**
 - **Product Performance**
 - **Sales Trends**
