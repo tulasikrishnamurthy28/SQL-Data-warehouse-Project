@@ -73,3 +73,8 @@ Deliver SQL-based analytics on the Gold layer to generate detailed insights into
 
 These insights empower stakeholders with key business metrics, enabling strategic decision-making.  
 ---
+## 🙏 Acknowledgments & References
+
+* **Project Inspiration & Architecture:** This project was built following the Medallion Architecture and data warehousing concepts taught by **Baraa Khatib Salkini ([Data with Baraa](https://github.com))**. 
+* **Implementation:** All ETL scripts, stored procedures, data quality checks, and documentation in this repository were independently implemented, adapted, and tested in a local Windows/Microsoft SQL Server environment.
+*
